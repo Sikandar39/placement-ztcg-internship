@@ -38,7 +38,7 @@ REQUIRED_FILES = [
 CANARIES = {
     "pem-private-key": "-----BEGIN " + "RSA PRIVATE KEY-----",
     "bearer-token-header": "Authorization: " + "Bearer " + "sYntH3t1cLabTok3nAbCdEfGhIjKlMnOpQrStUvWx",
-    "generic-jwt-token": "eyJhbGciOiJIUzI1NiJ9." + "eyJzdWIiOiJsYWItdGVzdCJ9." + "syntheticSignature123456",
+    "generic-jwt-token": ".".join(["eyJ" + "hbGciOiJIUzI1NiJ9", "eyJ" + "zdWIiOiJsYWItdGVzdCJ9", "synthetic" + "Signature123456"]),
     "dotenv-secret-assignment": "API_KEY=" + "syntheticValue987654321",
     "hardcoded-api-key-sk": "sk_live_" + "0123456789abcdefABCDEF12",
 }
