@@ -1,0 +1,57 @@
+# =============================================================================
+# Gitleaks Secret-Scanning Configuration
+# Repository: placement-ztcg-internship
+# Extends built-in Gitleaks rules with strict rules for PEM keys, bearer
+# tokens, API keys, and .env assignments.
+# =============================================================================
+
+title = "placement-ztcg-internship gitleaks config"
+
+[extend]
+# Inherit all default Gitleaks rules (AWS, GCP, GitHub, Slack, Stripe, etc.)
+useDefault = true
+
+[[rules]]
+id = "pem-private-key"
+description = "PEM-encoded private key block"
+regex = '''-----BEGIN (?:RSA |DSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----'''
+tags = ["key", "pem", "critical"]
+
+[[rules]]
+id = "bearer-token-header"
+description = "Hardcoded HTTP Authorization Bearer token"
+regex = '''(?i)authorization["']?\s*[:=]\s*["']?bearer\s+[A-Za-z0-9\-._~+/]+=*'''
+entropy = 3.5
+secretGroup = 0
+tags = ["token", "bearer", "critical"]
+
+[[rules]]
+id = "generic-jwt-token"
+description = "Hardcoded JSON Web Token (JWT)"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'''
+tags = ["jwt", "token", "high"]
+
+[[rules]]
+id = "dotenv-secret-assignment"
+description = "Sensitive secret/password/token assignment in .env or config files"
+regex = '''(?i)(?:API_KEY|SECRET_KEY|ACCESS_TOKEN|AUTH_TOKEN|DB_PASSWORD|PRIVATE_KEY|JWT_SECRET|SIGNING_KEY)\s*=\s*["']?[A-Za-z0-9/+=._-]{12,}["']?'''
+tags = ["env", "secret", "high"]
+
+[[rules]]
+id = "hardcoded-api-key-sk"
+description = "Generic sk-/pk- style API key prefix"
+regex = '''\b(?:sk|pk|rk)_(?:live|test|prod)_[A-Za-z0-9]{16,}\b'''
+tags = ["api-key", "high"]
+
+[allowlist]
+description = "Allowlist strictly scoped to documentation examples and test fixtures"
+paths = [
+    '''^\.gitleaks\.toml$''',
+    '''^\.gitignore$''',
+    '''^SECURITY\.md$''',
+]
+regexes = [
+    '''<REDACTED>''',
+    '''EXAMPLE_[A-Z0-9_]+''',
+    '''YOUR_[A-Z0-9_]+_HERE''',
+]

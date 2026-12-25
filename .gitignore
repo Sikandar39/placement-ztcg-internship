@@ -1,0 +1,91 @@
+# =============================================================================
+# Security Lab Hardened .gitignore
+# Purpose: Block accidental commits of secrets, keys, local env files, & raw logs
+# =============================================================================
+
+# --- Environment & Secret Files ---
+.env
+.env.*
+!.env.example
+*.env
+*.secret
+*.secrets
+secrets/
+credentials/
+*.cred
+*.keychain
+
+# --- Cryptographic Keys & Certificates ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.csr
+*.der
+id_rsa
+id_rsa.*
+id_dsa
+id_ecdsa
+id_ed25519
+*.ppk
+*.gpg
+*.asc
+
+# --- Cloud & Tool Credentials ---
+.aws/
+.azure/
+.gcloud/
+kubeconfig
+*.kubeconfig
+terraform.tfstate
+terraform.tfstate.*
+*.tfvars
+*.tfvars.json
+.npmrc
+.pypirc
+.netrc
+service-account*.json
+firebase-adminsdk*.json
+
+# --- Bearer Tokens & Auth Dumps ---
+*.token
+*.jwt
+auth.json
+token.json
+cookies.txt
+*.har
+
+# --- Generated Telemetry & Local Logs ---
+data/
+logs/
+*.log
+*.jsonl
+*.pcap
+*.pcapng
+*.evtx
+
+# --- Python / Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- OS & Editor Artifacts ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
